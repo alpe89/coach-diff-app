@@ -2,10 +2,12 @@ import { Platform, StyleSheet } from "react-native";
 import { THEME } from "@core/theme";
 
 const ProfileCardStyles = StyleSheet.create({
-  container: {
+  rankCard: {
     backgroundColor: THEME.color.card,
     borderRadius: 12,
-    padding: 24,
+    borderWidth: 1,
+    borderColor: THEME.color.cardBorder,
+    padding: 20,
     marginHorizontal: 20,
     alignSelf: "stretch",
     ...Platform.select({
@@ -20,25 +22,12 @@ const ProfileCardStyles = StyleSheet.create({
       },
     }),
   },
-  header: {
-    alignItems: "center",
-    borderBottomWidth: 1,
-    borderBottomColor: "rgba(240, 230, 210, 0.1)",
-    paddingBottom: 12,
-    marginBottom: 8,
-  },
-  summonerName: {
-    fontSize: 28,
-    fontWeight: "bold",
-    color: THEME.text.primary,
-  },
-  summonerTag: {
-    fontSize: 18,
-    fontWeight: "normal",
-    color: THEME.text.secondary,
-  },
-  statsSection: {
-    marginTop: 8,
+  statsRow: {
+    flexDirection: "row",
+    marginHorizontal: 20,
+    marginTop: 16,
+    gap: 10,
+    alignSelf: "stretch",
   },
 });
 

@@ -1,26 +1,27 @@
-import { THEME } from "@core/theme";
 import { StyleSheet } from "react-native";
+import { THEME } from "@core/theme";
 
 const RankBadgeStyles = StyleSheet.create({
   container: {
     alignItems: "center",
-    paddingVertical: 16,
+    paddingVertical: 8,
   },
   rank: {
-    fontSize: 28,
+    fontSize: 26,
     fontWeight: "bold",
-    color: THEME.color.accent,
+    color: THEME.text.primary,
     letterSpacing: 2,
   },
   division: {
-    fontSize: 28,
-    fontWeight: "600",
+    fontSize: 26,
+    fontWeight: "bold",
     color: THEME.text.primary,
   },
   lp: {
-    fontSize: 14,
-    color: THEME.text.secondary,
-    marginTop: 4,
+    fontSize: 16,
+    fontWeight: "600",
+    color: THEME.color.accent,
+    marginTop: 2,
   },
 });
 

@@ -1,7 +1,8 @@
-import { Text, View } from "react-native";
+import { View } from "react-native";
 import { SummonerProfile } from "@core/types";
 import { RankBadge } from "../RankBadge/RankBadge";
-import { StatRow } from "../StatRow/StatRow";
+import { WinLossBar } from "../WinLossBar/WinLossBar";
+import { StatCard } from "../StatCard/StatCard";
 import { ProfileCardStyles } from "./ProfileCard.style";
 
 type ProfileCardProps = {
@@ -12,23 +13,21 @@ const ProfileCard = ({ profile }: ProfileCardProps) => {
   const winRate = (profile.winRate * 100).toFixed(1);
 
   return (
-    <View style={ProfileCardStyles.container}>
-      <View style={ProfileCardStyles.header}>
-        <Text style={ProfileCardStyles.summonerName}>
-          {profile.name}
-          <Text style={ProfileCardStyles.summonerTag}>#{profile.tag}</Text>
-        </Text>
+    <>
+      <View style={ProfileCardStyles.rankCard}>
+        <RankBadge tier={profile.tier} division={profile.division} lp={profile.lp} />
+        <WinLossBar wins={profile.wins} losses={profile.losses} />
       </View>
 
-      <RankBadge tier={profile.tier} division={profile.division} lp={profile.lp} />
-
-      <View style={ProfileCardStyles.statsSection}>
-        <StatRow label="Wins" value={String(profile.wins)} />
-        <StatRow label="Losses" value={String(profile.losses)} />
-        <StatRow label="Total Games" value={String(profile.gamesPlayed)} />
-        <StatRow label="Win Rate" value={`${winRate}%`} />
+      <View style={ProfileCardStyles.statsRow}>
+        <StatCard value={String(profile.gamesPlayed)} label="Games Played" />
+        <StatCard value={`${winRate}%`} label="Win Rate" />
+        <StatCard
+          value={`${profile.wins}W - ${profile.losses}L`}
+          label="Record"
+        />
       </View>
-    </View>
+    </>
   );
 };
 
